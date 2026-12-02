@@ -1,16 +1,22 @@
 class Solution:
-    def maxArea(self, h: List[int]) -> int:
-        n=len(h)
+    def maxArea(self, height: list[int]) -> int:
+        n=len(height)-1
         left=0
-        right=n-1
-        curr_vol=0
-        max_vol=0
+        right=n
+        mx=0
+
         while left<right:
-            if h[right] > h[left]:
-                curr_vol= abs(right-left) * h[left]
-                left+=1
-            else:
-                curr_vol= abs(right-left) * h[right]
+            if height[left]>height[right]:
+                area=height[right]*n
+
                 right-=1
-            max_vol = max(curr_vol,max_vol)
-        return max_vol
+                n-=1
+            else:
+                area=height[left]*n
+
+                left+=1
+                n-=1
+            mx=max(mx,area)
+        return mx
+
+            
