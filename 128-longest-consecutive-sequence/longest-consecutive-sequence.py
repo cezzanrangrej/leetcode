@@ -1,17 +1,17 @@
 class Solution:
     def longestConsecutive(self, nums: list[int]) -> int:
-        nums.sort()
-        n=0
-        if not nums:
-            return 0
-        mx=0
-        for i in range(len(nums)-1):
-            if nums[i+1]-nums[i]==1:
-                n+=1
-            elif nums[i+1]==nums[i]:
-                continue
+        ht={}
+        for i in nums:
+            if i in ht:
+                ht[i]+=1
             else:
-                mx=max(mx,n+1)
-                n=0
-        mx=max(mx,n+1)
+                ht[i]=1
+        c=0
+        mx=0
+        for j in ht:
+            if j-1 not in ht:
+                c=1
+                while j+c in ht:
+                    c+=1
+                mx=max(mx,c)
         return mx
